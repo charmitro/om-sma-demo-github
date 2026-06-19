@@ -1,0 +1,44 @@
+{
+  "id": "sma-demo",
+  "name": "SMA Demo",
+  "description": "Simple moving average of candle close.",
+  "overlay": "offchart",
+  "abi_version": "wrun-1",
+  "warmup_bars": 20,
+  "params": [
+    {
+      "name": "period",
+      "default": 20,
+      "required": false,
+      "min": 1,
+      "max": 512,
+      "description": "Number of bars in the moving average window."
+    }
+  ],
+  "inputSources": {
+    "close": {
+      "source": "ohlcv",
+      "field": "close",
+      "exchange": "BINANCE_FUTURES",
+      "symbol": "BTCUSDT"
+    }
+  },
+  "inputs": [
+    {
+      "index": 0,
+      "name": "close",
+      "description": "OHLCV close price."
+    }
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "name": "sma",
+      "description": "Simple moving average of close.",
+      "panel": "overlay",
+      "plot": "line",
+      "unit": "price"
+    }
+  ],
+  "wasm_sha256": "b3393ee51e204bb73ad0d2ac51d16bd5c42f2b435913148780709a56d26c22a1"
+}
